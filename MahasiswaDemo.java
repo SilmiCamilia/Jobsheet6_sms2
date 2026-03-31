@@ -1,37 +1,84 @@
+import java.util.Scanner;
 public class MahasiswaDemo {
+
     public static void main(String[] args) {
+        Scanner coolyeah = new Scanner(System.in);
 
-        MahasiswaBerprestasi list = new MahasiswaBerprestasi();
+        System.out.print("Masukkan jumlah mahasiswa yang akan diinput: ");
+        int jumlah = coolyeah.nextInt();
+        coolyeah.nextLine(); 
 
-        Mahasiswa24 m1 = new Mahasiswa24("123", "Zidan", "2A", 3.2);
-        Mahasiswa24 m2 = new Mahasiswa24("124", "Ayu",   "2A", 3.5);
-        Mahasiswa24 m3 = new Mahasiswa24("125", "Sofi",  "2A", 3.1);
-        Mahasiswa24 m4 = new Mahasiswa24("126", "Sita",  "2A", 3.9);
-        Mahasiswa24 m5 = new Mahasiswa24("127", "Miki",  "2A", 3.7);
+        MahasiswaBerprestasi list = new MahasiswaBerprestasi(jumlah);
 
-        list.tambah(m1);
-        list.tambah(m2);
-        list.tambah(m3);
-        list.tambah(m4);
-        list.tambah(m5);
+        for (int i = 1; i <= jumlah; i++) {
+            System.out.println("\n--- Masukkan Data Mahasiswa ke-" + i + " ---");
+            System.out.print("NIM   : ");
+            String nim = coolyeah.nextLine();
+            System.out.print("Nama  : ");
+            String nama = coolyeah.nextLine();
+            System.out.print("Kelas : ");
+            String kelas = coolyeah.nextLine();
+            System.out.print("IPK   : ");
+            double ipk = coolyeah.nextDouble();
+            coolyeah.nextLine(); 
 
-        System.out.println("Data mahasiswa sebelum sorting: ");
-        list.tampil();
+            Mahasiswa24 mhs = new Mahasiswa24(nim, nama, kelas, ipk);
+            list.tambah(mhs);
+        }
 
-        System.out.println("Data Mahasiswa setelah sorting berdasarkan IPK (DESC) = ");
-        list.bubbleSort();
-        list.tampil();
+        int pilihan;
+        do {
+            System.out.println("\n========== MENU SORTING MAHASISWA ==========");
+            System.out.println("1. Tampil Data");
+            System.out.println("2. Bubble Sort   - DESC (IPK tertinggi ke terendah)");
+            System.out.println("3. Selection Sort - ASC (IPK terendah ke tertinggi)");
+            System.out.println("4. Insertion Sort - ASC (IPK terendah ke tertinggi)");
+            System.out.println("5. Insertion Sort - DESC (IPK tertinggi ke terendah)");
+            System.out.println("0. Keluar");
+            System.out.print("Pilihan: ");
+            pilihan = coolyeah.nextInt();
+            coolyeah.nextLine();
 
-        System.out.println("Data yang sudah terurut menggunakan SELECTION SORT (ASC) =");
-        list.selectionSort();
-        list.tampil();
+            switch (pilihan) {
+                case 1:
+                    System.out.println("\n===== DATA MAHASISWA =====");
+                    list.tampil();
+                    break;
 
-        System.out.println("Data yang sudah terurut menggunakan INSERTION SORT (ASC) = ");
-        list.insertionSort();
-        list.tampil();
+                case 2:
+                    list.bubbleSort();
+                    System.out.println("\n===== DATA SETELAH BUBBLE SORT - DESC =====");
+                    list.tampil();
+                    break;
 
-        System.out.println("Data yang sudah terurut menggunakan INSERTION SORT (DESC) = ");
-        list.insertionSortDesc();
-        list.tampil();
+                case 3:
+                    list.selectionSort();
+                    System.out.println("\n===== DATA SETELAH SELECTION SORT - ASC =====");
+                    list.tampil();
+                    break;
+
+                case 4:
+                    list.insertionSort();
+                    System.out.println("\n===== DATA SETELAH INSERTION SORT - ASC =====");
+                    list.tampil();
+                    break;
+
+                case 5:
+                    list.insertionSortDesc();
+                    System.out.println("\n===== DATA SETELAH INSERTION SORT - DESC =====");
+                    list.tampil();
+                    break;
+
+                case 0:
+                    System.out.println("Program selesai, terima kasih");
+                    break;
+
+                default:
+                    System.out.println("Pilihan tidak valid, coba lagi");
+            }
+
+        } while (pilihan != 0);
+
     }
 }
+

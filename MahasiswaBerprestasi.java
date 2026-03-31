@@ -1,7 +1,13 @@
 
 public class MahasiswaBerprestasi {
-    Mahasiswa24[] listMhs = new Mahasiswa24[5];
+    Mahasiswa24[] listMhs;  
     int idx;
+
+    MahasiswaBerprestasi(int kapasitas) {
+        listMhs = new Mahasiswa24[kapasitas];
+        idx = 0;
+    }
+
 
     void tambah(Mahasiswa24 m) {
         if (idx < listMhs.length) {
